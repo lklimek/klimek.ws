@@ -4,7 +4,6 @@ draft = false
 title = 'Santocka 19 - Apartment for Active People'
 type = 'page'
 noindex = true
-aliases = ['/santocka']
 [build]
 list = 'never'
 [sitemap]
