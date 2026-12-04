@@ -8,12 +8,22 @@ disableKinds = ["taxonomy", "term"]
 [languages.en]
     weight = 1
 
+[languages.en.outputs]
+    home = ["HTML", "RSS", "LLMS"]
+
 [languages.pl]
     weight = 2
 
+[outputFormats.LLMS]
+    mediaType = "text/plain"
+    baseName = "llms"
+    isPlainText = true
+    notAlternative = true
+    root = true
+
 [params]
     github = "https://github.com/lklimek"
-    linkedin = "https://linkedin.com/in/lukaszklimek/"
+    linkedin = "https://www.linkedin.com/in/lukaszklimek/"
     umamiID = "da8ebb13-61ff-4884-98e9-3aeb9dc193a6"
 
 [minify]

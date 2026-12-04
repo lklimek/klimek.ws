@@ -1,0 +1,10 @@
+# {{ .Site.Title }}
+
+> Personal site in English and Polish about AI agent workflows, software projects, and work at Dash Core Group.
+{{ range hugo.Sites }}
+## {{ cond (eq .Language.Lang "pl") "Polski" "English" }}
+
+{{ range where .Pages.ByTitle "Params.noindex" "ne" true -}}
+- [{{ .Title }}]({{ cond hugo.IsServer .RelPermalink .Permalink }}){{ with .Description }}: {{ . | plainify }}{{ end }}
+{{ end -}}
+{{ end -}}

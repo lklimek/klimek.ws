@@ -27,11 +27,20 @@
           <h2 id="projects-title">{{ .Title }}</h2>
           <a href="{{ .RelPermalink }}">{{ i18n "allProjects" }}</a>
         </div>
-        <div class="project-grid">
-          {{ range first 4 .RegularPages.ByWeight }}
-            {{ partial "project-card.html" (dict "page" . "nested" true) }}
-          {{ end }}
+        <div class="project-carousel">
+          <div class="project-controls" data-project-controls hidden>
+            <button type="button" aria-controls="project-track" aria-label="{{ i18n "previousProjects" }}" data-project-previous></button>
+            <button type="button" aria-controls="project-track" aria-label="{{ i18n "nextProjects" }}" data-project-next></button>
+          </div>
+          <div class="project-track" id="project-track" role="group" aria-labelledby="projects-title" tabindex="0">
+            {{ range .RegularPages.ByWeight }}
+              {{ partial "project-card.html" (dict "page" . "nested" true) }}
+            {{ end }}
+          </div>
         </div>
+        {{ with resources.Get "js/project-track.js" | minify | fingerprint }}
+          <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+        {{ end }}
       </section>
     {{ end }}
     {{ with .Site.GetPage "/articles" }}

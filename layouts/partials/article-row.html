@@ -1,7 +1,10 @@
 {{ $heading := cond .nested "h3" "h2" }}
 {{ with .page }}
   <article class="article-row">
-    {{ with .Params.category }}<span class="label">{{ . }}</span>{{ end }}
+    <div class="article-meta">
+      {{ with .Params.category }}<span class="label">{{ . }}</span>{{ end }}
+      {{ partial "article-ai-label.html" . }}
+    </div>
     <div>
       {{ printf "<%s class=\"article-title\">" $heading | safeHTML }}
         <a href="{{ .RelPermalink }}">{{ .Title }}</a>

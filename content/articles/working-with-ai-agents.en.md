@@ -1,6 +1,7 @@
 +++
 title = "What does it mean to look after AI agents?"
 date = 2026-12-04
+aiGenerated = true
 description = "How I divide the work between myself and the agents that write the code."
 category = "Working with AI"
 +++

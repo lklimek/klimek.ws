@@ -2,11 +2,21 @@
 <html lang="{{ .Page.Language.Lang }}">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0f13">
   <title>{{ .Page.Title }}</title>
   <meta name="robots" content="noindex">
+  <style>html { background: #0b0f13; }</style>
+  {{ with resources.Get "css/site.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{ end }}
   <meta http-equiv="refresh" content="0; url={{ (urls.Parse .Permalink).Path }}">
 </head>
-<body>
-  <a href="{{ (urls.Parse .Permalink).Path }}">{{ .Page.Title }}</a>
+<body class="alias-page">
+  <a class="wordmark" href="{{ (urls.Parse .Permalink).Path }}">
+    <span class="brand-mark" aria-hidden="true">&gt;_</span>
+    <span>{{ .Page.Title }}</span>
+  </a>
 </body>
 </html>

@@ -1,6 +1,7 @@
 +++
 title = "Na czym polega opieka nad agentami AI?"
 date = 2026-12-04
+aiGenerated = true
 description = "Jak dzielę pracę między siebie a agentów, którzy piszą kod."
 category = "Praca z AI"
 +++

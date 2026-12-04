@@ -10,6 +10,7 @@
     <meta name="robots" content="noindex">
   {{ else if ne .Kind "404" }}
     <link rel="canonical" href="{{ .Permalink }}">
+    <link rel="describedby" href="{{ "llms.txt" | relURL }}">
     {{ range .AllTranslations }}
       <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
     {{ end }}
