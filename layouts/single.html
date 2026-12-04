@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <article class="shell inner-page reading-page">
+    <header class="page-header">
+      {{ with .Params.category }}<p class="label">{{ . }}</p>{{ end }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="page-intro">{{ . }}</p>{{ end }}
+      {{ with .Params.repository }}
+        <div class="actions"><a class="button" href="{{ . }}">{{ i18n "viewRepository" }}</a></div>
+      {{ end }}
+    </header>
+    <div class="prose">{{ .Content }}</div>
+  </article>
+{{ end }}

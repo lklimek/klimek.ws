@@ -1,0 +1,21 @@
+{{ define "main" }}
+  <div class="shell inner-page">
+    <header class="page-header">
+      <h1>{{ .Title }}</h1>
+      {{ with .Content }}<div class="page-intro">{{ . }}</div>{{ end }}
+    </header>
+    {{ if eq .Section "projects" }}
+      <section class="project-grid" aria-label="{{ .Title }}">
+        {{ range .RegularPages.ByWeight }}
+          {{ partial "project-card.html" (dict "page" . "nested" false) }}
+        {{ end }}
+      </section>
+    {{ else }}
+      <section aria-label="{{ .Title }}">
+        {{ range .RegularPages.ByDate.Reverse }}
+          {{ partial "article-row.html" (dict "page" . "nested" false) }}
+        {{ end }}
+      </section>
+    {{ end }}
+  </div>
+{{ end }}

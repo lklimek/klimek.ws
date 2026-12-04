@@ -1,96 +1,33 @@
 baseURL = "https://klimek.ws/"
+title = "Łukasz Klimek"
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = true
-
-# Automatically generate robots.txt
 enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
 
-theme = "gokarna"
-title = "Łukasz Klimek"
+[languages.en]
+    weight = 1
+
+[languages.pl]
+    weight = 2
 
 [params]
-    avatarURL = "/images/avatar.jpg"
-    description = "Software Engineer and DevOps. Linux, Crypto, Cloud, SaaS."
-    metaKeywords = ["golang", "rust", "devops", "blockchain", "tendermint"]
-    socialIcons = [
-      {name = "linkedin", url = "https://linkedin.com/in/lukaszklimek/"},
-      {name = "github", url = "https://github.com/lklimek"},
-    ]
-    customHeadHTML = '''
-       <script defer src="https://cloud.umami.is/script.js" data-website-id="da8ebb13-61ff-4884-98e9-3aeb9dc193a6"></script>
-    '''
-
-[languages]
-  [languages.en]
-    disabled = false
-    languageCode = 'en'
-    languageName = 'English'
-    weight = 0
-
-  [languages.pl]
-    disabled = false
-    languageCode = 'pl'
-    languageName = 'Polski'
-    weight = 1
-
-[menu]
-  [[menu.main]]
-    name = "AI"
-    url = "/en/ai/"
-    weight = 1
-
-#  [[menu.main]]
-    # Display name
-#    name = "Posts"
-
-    # Relative URL slug (appended to baseURL)
-#    url = "/posts/"
-
-    # Lower weights are listed first in the menu (leftmost); higher weights are
-    # listed last in the menu (rightmost)
-#    weight = 1
-
-#  [[menu.main]]
-#    name = "Tags"
-#    url = "/tags/"
-#    weight = 2
-
-  [[menu.main]]
-    # Unique identifiers are required for menu entries without a name property,
-    # or for menu entries which re-use a name
-    identifier = "github"
-
-    # Absolute URL to external resource
-    url = "https://github.com/lklimek"
-    weight = 3
-
-    # Surround the menu entry (or name) with HTML content, such as Feather
-    # icons: https://feathericons.com
-    pre = "<span data-feather='github'></span>"
-    post = ""
-
-  [[menu.main.params]]
-   NewPage = true
-
-  [[menu.main]]
-    # Unique identifiers are required for menu entries without a name property,
-    # or for menu entries which re-use a name
-    identifier = "linkedin"
-
-    # Absolute URL to external resource
-    url = "https://linkedin.com/in/lukaszklimek/"
-    weight = 4
-
-    # Surround the menu entry (or name) with HTML content, such as Feather
-    # icons: https://feathericons.com
-    pre = "<span data-feather='linkedin'></span>"
-    post = ""
-
-  [[menu.main.params]]
-   NewPage = true
+    github = "https://github.com/lklimek"
+    linkedin = "https://linkedin.com/in/lukaszklimek/"
+    umamiID = "da8ebb13-61ff-4884-98e9-3aeb9dc193a6"
 
 [minify]
     minifyOutput = true
 
 [markup.goldmark.renderer]
-  unsafe = true
+    unsafe = true
+
+[[server.redirects]]
+    from = "/pl/**"
+    to = "/pl/404.html"
+    status = 404
+
+[[server.redirects]]
+    from = "/**"
+    to = "/en/404.html"
+    status = 404

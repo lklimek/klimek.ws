@@ -1,0 +1,18 @@
+{{ $heading := cond .nested "h3" "h2" }}
+{{ with .page }}
+  <article class="project-card">
+    <div class="project-card-meta">
+      <span class="project-mark" aria-hidden="true">{{ .Params.symbol | default (substr .Title 0 1) }}</span>
+      {{ with .Params.category }}<span>{{ . }}</span>{{ end }}
+    </div>
+    {{ printf "<%s class=\"project-title\">" $heading | safeHTML }}
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{ printf "</%s>" $heading | safeHTML }}
+    <p>{{ .Description }}</p>
+    {{ with .Params.stack }}
+      <ul class="tags" aria-label="{{ i18n "technologies" }}">
+        {{ range . }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    {{ end }}
+  </article>
+{{ end }}

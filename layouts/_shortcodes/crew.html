@@ -1,0 +1,13 @@
+<div class="crew-grid">
+  {{ range .Page.Params.members }}
+    <article class="crew-member">
+      <img src="{{ printf "images/crew/%s.svg" .avatar | relURL }}" alt="" width="68" height="68" loading="lazy">
+      <div>
+        <h3>{{ .name }}</h3>
+        <span class="label">{{ .role }}</span>
+      </div>
+      <p>{{ .bio }}</p>
+      <small>{{ i18n "inspiration" }} {{ .reference }}</small>
+    </article>
+  {{ end }}
+</div>

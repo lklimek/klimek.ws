@@ -1,0 +1,49 @@
+{{ define "main" }}
+  <section class="hero">
+    <div class="shell hero-layout">
+      <div class="hero-copy">
+        <p class="label hero-label">{{ .Params.focus }}</p>
+        <h1>{{ .Params.headline }} <em>{{ .Params.highlight }}</em></h1>
+        <div class="hero-intro">{{ .Content }}</div>
+        <div class="actions">
+          {{ with .Site.GetPage "/projects" }}
+            <a class="button button-primary" href="{{ .RelPermalink }}">{{ i18n "exploreProjects" }}</a>
+          {{ end }}
+          {{ with .Site.GetPage "/cv" }}
+            <a class="button" href="{{ .RelPermalink }}">{{ i18n "viewCV" }}</a>
+          {{ end }}
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <img src="{{ "images/ai-circuit.webp" | relURL }}" alt="" width="840" height="840" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <div class="shell">
+    {{ with .Site.GetPage "/projects" }}
+      <section class="home-section" aria-labelledby="projects-title">
+        <div class="section-header">
+          <h2 id="projects-title">{{ .Title }}</h2>
+          <a href="{{ .RelPermalink }}">{{ i18n "allProjects" }}</a>
+        </div>
+        <div class="project-grid">
+          {{ range first 4 .RegularPages.ByWeight }}
+            {{ partial "project-card.html" (dict "page" . "nested" true) }}
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+    {{ with .Site.GetPage "/articles" }}
+      <section class="home-section" aria-labelledby="articles-title">
+        <div class="section-header">
+          <h2 id="articles-title">{{ .Title }}</h2>
+          <a href="{{ .RelPermalink }}">{{ i18n "allArticles" }}</a>
+        </div>
+        {{ range first 3 .RegularPages.ByDate.Reverse }}
+          {{ partial "article-row.html" (dict "page" . "nested" true) }}
+        {{ end }}
+      </section>
+    {{ end }}
+  </div>
+{{ end }}
